@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK Fix
 on:
   workflow_dispatch:
   push:
@@ -8,6 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q *.zip
+      - name: Perbaiki kode
+        run: |
+          sed -i 's/catch (_: Exception)/catch (e: Exception)/g' FloatAI/app/src/main/java/com/example/floatai/FloatingService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
